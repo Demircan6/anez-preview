@@ -225,6 +225,9 @@
     var backdropEl = document.getElementById("spec-drawer-backdrop");
     var dataEl = document.getElementById("specialistsData");
     if (!drawerEl || !backdropEl || !dataEl) return;
+    /* Guarantee root body stacking context so no parent section isolation can ever trap the drawer behind content */
+    if (backdropEl.parentNode !== document.body) document.body.appendChild(backdropEl);
+    if (drawerEl.parentNode !== document.body) document.body.appendChild(drawerEl);
     var list = [];
     try { list = JSON.parse(dataEl.textContent || "[]"); } catch (_e) { return; }
 
@@ -259,6 +262,7 @@
       }
       if (profileA) profileA.setAttribute("href", s.url);
       if (waA) waA.setAttribute("href", s.wa);
+      drawerEl.scrollTop = 0;
       drawerEl.classList.add("is-open");
       backdropEl.classList.add("is-open");
       drawerEl.setAttribute("aria-hidden", "false");
