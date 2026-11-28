@@ -529,4 +529,88 @@
       animRaf = requestAnimationFrame(step);
     });
   })();
+
+  /* 17. Luxury WhatsApp Concierge Cycling Message Bubbles + 2-Branch Directions Picker Sheet */
+  (function initConciergeDock() {
+    var bubble = document.querySelector("[data-wa-bubble]");
+    var bubbleText = document.querySelector("[data-wa-bubble-text]");
+    var bubbleClose = document.querySelector("[data-wa-bubble-close]");
+
+    var messages = [
+      "Size nasıl yardımcı olabiliriz?",
+      "Bostancı & Ataşehir ön görüşme hattı aktif.",
+      "Uzman eşleştirmesi için hemen yazın.",
+      "Yüz yüze veya TR / EN online randevu."
+    ];
+    var msgIdx = 0;
+    var msgTimer = 0;
+    var dismissed = false;
+
+    try {
+      dismissed = sessionStorage.getItem("anez_wa_bubble_closed") === "1";
+    } catch (_e) {}
+
+    if (bubble && !dismissed) {
+      window.setTimeout(function () {
+        if (!dismissed) bubble.classList.add("is-visible");
+      }, 900);
+
+      if (bubbleText && !prefersReduced) {
+        msgTimer = window.setInterval(function () {
+          if (dismissed || document.hidden) return;
+          msgIdx = (msgIdx + 1) % messages.length;
+          bubbleText.classList.add("is-swapping");
+          window.setTimeout(function () {
+            bubbleText.textContent = messages[msgIdx];
+            bubbleText.classList.remove("is-swapping");
+          }, 260);
+        }, 5200);
+      }
+    }
+
+    if (bubbleClose && bubble) {
+      bubbleClose.addEventListener("click", function () {
+        dismissed = true;
+        if (msgTimer) window.clearInterval(msgTimer);
+        bubble.classList.remove("is-visible");
+        bubble.classList.add("is-dismissed");
+        try { sessionStorage.setItem("anez_wa_bubble_closed", "1"); } catch (_e) {}
+      });
+    }
+
+    var sheet = document.getElementById("an-dir-sheet");
+    var backdrop = document.getElementById("an-dir-backdrop");
+    var openBtns = Array.from(document.querySelectorAll("[data-dir-open]"));
+    var closeBtns = Array.from(document.querySelectorAll("[data-dir-close]"));
+
+    if (!sheet || !backdrop) return;
+
+    function setDirSheet(open) {
+      sheet.classList.toggle("is-open", open);
+      backdrop.classList.toggle("is-open", open);
+      sheet.setAttribute("aria-hidden", open ? "false" : "true");
+      openBtns.forEach(function (b) {
+        b.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+
+    openBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        setDirSheet(true);
+      });
+    });
+
+    closeBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        setDirSheet(false);
+      });
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && sheet.classList.contains("is-open")) {
+        setDirSheet(false);
+      }
+    });
+  })();
 })();
