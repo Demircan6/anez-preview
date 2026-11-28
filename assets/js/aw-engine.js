@@ -320,7 +320,7 @@
     if (quickBtn) {
       quickBtn.addEventListener("click", function (e) {
         e.stopPropagation();
-        setIslandOpen(true);
+        setIslandOpen(!island.classList.contains("is-open"));
       });
     }
     if (closeBtn) {
