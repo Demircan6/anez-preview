@@ -519,11 +519,11 @@ h2 em,
   color: var(--ink);
 }
 
-/* Floating Liquid Glass Dynamic Island Wrapper (Fixed 46px Slot — Zero Layout Shift on Morph) */
+/* Option C Split-Flap Mechanical Clock & Quiet Ticker Top Bar (Fixed 46px Slot — Zero Layout Shift on Morph) */
 .an-island-wrap {
   position: relative;
-  z-index: 40;
-  width: min(1140px, calc(100% - clamp(20px, 5vw, 96px)));
+  z-index: 45;
+  width: min(1260px, calc(100% - clamp(20px, 4vw, 64px)));
   height: 46px;
   margin: 12px auto 0;
   transition: height 0.36s var(--ease), margin 0.36s var(--ease), opacity 0.28s ease, transform 0.36s var(--ease);
@@ -538,50 +538,267 @@ h2 em,
   overflow: hidden;
 }
 
-/* Liquid Glass Capsule (Adapted directly from AnimatedWebs Pro atd-glass + atd-modern) */
-.an-island {
+.ky-header.is-scrolled.has-island-open .an-island-wrap {
+  height: 46px;
+  margin-top: 12px;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  overflow: visible;
+}
+
+/* Smoked Obsidian & Warm Champagne Capsule (Unified on Dark Hero & Light Paper Pages) */
+.an-island,
+.ky-header.is-on-paper .an-island.an-island--c {
   position: absolute;
   top: 0;
   left: 50%;
   transform: translateX(-50%);
   width: 100%;
   border-radius: 26px;
-  background: linear-gradient(158deg, rgba(255, 250, 244, 0.16) 0%, rgba(25, 21, 18, 0.62) 46%, rgba(18, 15, 13, 0.78) 100%);
+  background: linear-gradient(180deg, rgba(26, 22, 18, 0.90) 0%, rgba(14, 11, 9, 0.94) 100%);
+  border: 1px solid rgba(236, 204, 168, 0.24);
   box-shadow:
-    0 22px 54px -20px rgba(0, 0, 0, 0.78),
-    inset 0 1px 0 rgba(255, 255, 255, 0.38),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(28px) saturate(190%);
-  -webkit-backdrop-filter: blur(28px) saturate(190%);
-  color: var(--bone);
-  transition: border-radius 0.4s var(--ease), background 0.32s ease, box-shadow 0.36s var(--ease);
+    0 18px 42px -18px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  color: #faf7f2;
+  transition: border-radius 0.4s var(--ease), background 0.32s ease, box-shadow 0.36s var(--ease), border-color 0.28s ease;
 }
 
-/* Luminous Alabaster Liquid Glass over Light Pages */
-.ky-header.is-on-paper .an-island {
-  background: linear-gradient(158deg, rgba(255, 255, 255, 0.9) 0%, rgba(246, 241, 234, 0.84) 100%);
+.an-island.is-open,
+.ky-header.is-on-paper .an-island.an-island--c.is-open {
+  border-radius: 22px;
+  background: linear-gradient(168deg, rgba(28, 23, 19, 0.96) 0%, rgba(14, 11, 9, 0.98) 100%);
+  border-color: rgba(236, 204, 168, 0.36);
   box-shadow:
-    0 18px 42px -22px rgba(24, 22, 20, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.96),
-    inset 0 0 0 1px rgba(24, 22, 20, 0.1);
-  color: var(--ink);
+    0 36px 90px -18px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  color: #faf7f2;
 }
 
-.an-island.is-open {
-  border-radius: 24px;
-  background: linear-gradient(162deg, rgba(36, 28, 23, 0.94) 0%, rgba(18, 15, 13, 0.96) 100%);
-  box-shadow:
-    0 36px 90px -18px rgba(0, 0, 0, 0.76),
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+/* Option C 3-Zone Mechanical Clock + Quiet Ticker + Actions Track */
+.an-island-bar.an-c-bar {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  height: 42px;
+  min-height: 42px;
+  padding: 0 5px 0 10px;
 }
 
-.ky-header.is-on-paper .an-island.is-open {
-  background: rgba(255, 253, 250, 0.98);
-  box-shadow:
-    0 32px 76px -22px rgba(24, 22, 20, 0.32),
-    inset 0 0 0 1px rgba(24, 22, 20, 0.12);
+.an-c-flap-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 9px 0 6px;
+  border-radius: var(--r-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: #faf7f2;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.an-c-flap-btn:hover,
+.an-island.is-open .an-c-flap-btn {
+  background: rgba(255, 248, 240, 0.08);
+  border-color: rgba(236, 204, 168, 0.28);
+}
+
+/* Mechanical Split-Flap Digit Tiles (Shared between Top Bar C & Unified Scrolled Sticky C) */
+@keyframes anFlapFlip {
+  0% { transform: rotateX(0deg); }
+  45% { transform: rotateX(-84deg); }
+  100% { transform: rotateX(0deg); }
+}
+
+@keyframes anTickerScroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.an-flap-tiles {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  perspective: 320px;
+}
+
+.an-flap-tile {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 24px;
+  padding: 0 3px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #2d2520 0%, #191411 49%, #241e19 51%, #130f0c 100%);
+  border: 1px solid rgba(236, 204, 168, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2px 5px rgba(0, 0, 0, 0.35);
+  color: #f4cbb0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transform-style: preserve-3d;
+}
+
+.an-flap-tile::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+}
+
+.an-flap-tile.is-flipping {
+  animation: anFlapFlip 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.an-flap-tiles--sm .an-flap-tile {
+  min-width: 15px;
+  height: 22px;
+  font-size: 0.7rem;
+}
+
+.an-flap-colon {
+  color: rgba(244, 203, 176, 0.72);
+  font-weight: 700;
+  font-size: 0.74rem;
+  line-height: 1;
+}
+
+.an-flap-tz {
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(250, 247, 242, 0.66);
+}
+
+/* Quiet Horizontal Ticker Marquee */
+.an-c-marquee {
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.an-c-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  white-space: nowrap;
+  width: max-content;
+  animation: anTickerScroll 32s linear infinite;
+  font-size: 0.74rem;
+  color: rgba(250, 247, 242, 0.84);
+}
+
+.an-c-marquee:hover .an-c-track,
+.an-c-marquee:focus-within .an-c-track {
+  animation-play-state: paused;
+}
+
+.an-c-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: rgba(250, 247, 242, 0.84);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a.an-c-item:hover {
+  color: #fff;
+}
+
+.an-c-item b {
+  color: #f0c9a4;
+  font-weight: 600;
+}
+
+.an-c-sep {
+  color: rgba(236, 204, 168, 0.42);
+  font-size: 0.72rem;
+}
+
+/* Preserve Crisp Dark Obsidian Contrast inside Option C Concierge Panel on Light Paper Pages */
+.ky-header.is-on-paper .an-island--c .an-dock-item {
+  color: rgba(250, 247, 242, 0.9);
+}
+
+.ky-header.is-on-paper .an-island--c .an-dock-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(236, 204, 168, 0.28);
+  color: #fff;
+}
+
+.ky-header.is-on-paper .an-island--c .an-dock-call svg {
+  color: #f0be9d;
+}
+
+.ky-header.is-on-paper .an-island--c .an-island-chev {
+  background: rgba(255, 255, 255, 0.1);
+  color: #faf7f2;
+}
+
+.ky-header.is-on-paper .an-island--c.is-open .an-island-panel-inner {
+  border-top-color: rgba(236, 204, 168, 0.16);
+}
+
+.ky-header.is-on-paper .an-island--c .an-island-eyebrow {
+  color: #f0be9d;
+}
+
+.ky-header.is-on-paper .an-island--c .an-island-sheet-head p {
+  color: rgba(246, 242, 235, 0.82);
+}
+
+.ky-header.is-on-paper .an-island--c .an-island-close {
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #faf7f2;
+}
+
+.ky-header.is-on-paper .an-island--c .an-island-card {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(236, 204, 168, 0.16);
+}
+
+.ky-header.is-on-paper .an-island--c .an-ic-tag {
+  color: #f0be9d;
+}
+
+.ky-header.is-on-paper .an-island--c .an-island-card strong {
+  color: #faf7f2;
+}
+
+.ky-header.is-on-paper .an-island--c .an-island-card p {
+  color: rgba(246, 242, 235, 0.78);
+}
+
+.ky-header.is-on-paper .an-island--c .an-ic-links a {
+  color: #f4cbb0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .an-c-track {
+    animation: none;
+  }
+  .an-flap-tile.is-flipping {
+    animation: none;
+  }
 }
 
 /* Specular Liquid Rim & Pointer Copper Spotlight */
@@ -1030,62 +1247,61 @@ h2 em,
   color: #fff;
 }
 
-/* Responsive Liquid Glass Dynamic Island (Tablet & Mobile 390px) */
+/* Responsive Option C Top Bar (Tablet & Mobile 390px) */
 @media (max-width: 1120px) {
-  .an-dock-branches,
-  .an-dock-sep {
+  .an-island-wrap {
+    width: calc(100% - 28px);
+  }
+  .an-dock-call span {
     display: none;
   }
-  .an-island-wrap {
-    width: min(740px, calc(100% - 32px));
+  .an-dock-call {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(236, 204, 168, 0.22);
   }
 }
 
 @media (max-width: 720px) {
   .an-island-wrap {
-    width: calc(100% - 24px);
+    width: calc(100% - 20px);
     height: 44px;
     margin-top: 10px;
   }
-  .an-island {
+  .an-island,
+  .ky-header.is-on-paper .an-island.an-island--c {
     border-radius: 22px;
   }
-  .an-island-bar {
-    min-height: 42px;
-    padding: 4px 5px;
-    gap: 6px;
+  .an-island-bar.an-c-bar {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    gap: 8px;
+    height: 42px;
+    padding: 0 5px 0 8px;
   }
-  .an-status-full,
-  .an-island-clock {
+  .an-c-marquee {
     display: none;
   }
-  .an-status-short {
-    display: inline;
-  }
-  .an-dock-status {
-    height: 34px;
-    padding: 0 10px;
-    font-size: 0.74rem;
+  .an-c-flap-btn {
+    padding: 0 6px 0 4px;
     gap: 6px;
   }
   .an-dock-call {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
     padding: 0;
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.16);
-  }
-  .ky-header.is-on-paper .an-dock-call {
-    background: var(--stone);
-    border-color: var(--line);
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(236, 204, 168, 0.22);
   }
   .an-dock-call span {
     display: none;
   }
   .an-dock-wa {
-    height: 34px;
-    padding: 0 12px;
-    font-size: 0.73rem;
+    height: 32px;
+    padding: 0 11px;
+    font-size: 0.72rem;
   }
   .an-island.is-open .an-island-panel-inner {
     padding: 12px 14px 14px;
@@ -1140,23 +1356,23 @@ h2 em,
     padding 0.36s var(--ease), background 0.32s ease, box-shadow 0.36s var(--ease);
 }
 
-/* Scrolled State (ALL Sections): Smoked Obsidian Liquid Glass Capsule
-   3-Zone Luxury Layout: Şubeler (Left) · White ANEZ Logo (Center) · Randevu Al + Hamburger (Right) */
+/* Scrolled State (ALL Sections): Unified Single-Row Option C Smoked Obsidian & Champagne Capsule
+   3-Zone Layout: Split-Flap Clock + Şubeler (Left) · White ANEZ Logo (Center) · Randevu Al + Hamburger (Right) */
 .ky-header.is-scrolled.is-on-paper .ky-navbar,
 .ky-header.is-scrolled.is-on-dark .ky-navbar,
 .ky-header.is-scrolled .ky-navbar {
   width: min(1260px, calc(100% - clamp(20px, 4vw, 64px)));
   height: 58px;
   margin-top: 12px;
-  padding: 0 9px 0 12px;
+  padding: 0 9px 0 10px;
   color: var(--bone);
-  background: linear-gradient(160deg, rgba(32, 26, 22, 0.88) 0%, rgba(16, 13, 11, 0.92) 100%);
+  background: linear-gradient(180deg, rgba(26, 22, 18, 0.91) 0%, rgba(14, 11, 9, 0.95) 100%);
+  border: 1px solid rgba(236, 204, 168, 0.26);
   backdrop-filter: blur(28px) saturate(190%);
   -webkit-backdrop-filter: blur(28px) saturate(190%);
   box-shadow:
-    0 22px 54px -20px rgba(0, 0, 0, 0.72),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+    0 22px 54px -20px rgba(0, 0, 0, 0.76),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .ky-header.is-scrolled .ky-nav {
@@ -1418,22 +1634,55 @@ h2 em,
   flex-shrink: 0;
 }
 
-/* Compact Live Concierge Pill (Left Side of Dark Smoked-Glass Scrolled Header) */
+/* Option C Unified Scrolled Sticky Left Zone: Live Mechanical Clock + Şubeler Trigger */
 .an-nav-concierge-btn {
   display: none;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   height: 38px;
-  padding: 0 14px;
+  padding: 0 12px 0 10px;
   border-radius: var(--r-pill);
-  font-size: 0.77rem;
+  font-size: 0.76rem;
   font-weight: 600;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(236, 204, 168, 0.24);
+  background: rgba(255, 248, 240, 0.06);
   color: var(--bone);
   flex-shrink: 0;
   z-index: 3;
+  cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.an-sticky-c-sep {
+  width: 1px;
+  height: 14px;
+  background: rgba(236, 204, 168, 0.26);
+  margin: 0 1px;
+}
+
+.an-sticky-c-lbl {
+  color: rgba(250, 247, 242, 0.92);
+  letter-spacing: 0.01em;
+}
+
+.an-sticky-c-chev {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(255, 248, 240, 0.1);
+  color: #f4cbb0;
+  transition: transform 0.3s var(--ease);
+}
+
+.an-sticky-c-chev svg {
+  width: 10px;
+  height: 10px;
+}
+
+.ky-header.has-island-open .an-sticky-c-chev {
+  transform: rotate(180deg);
 }
 
 .ky-header.is-scrolled .an-nav-concierge-btn {
@@ -1446,8 +1695,8 @@ h2 em,
 }
 
 .an-nav-concierge-btn:hover {
-  background: rgba(255, 255, 255, 0.17);
-  border-color: rgba(232, 164, 124, 0.56);
+  background: rgba(255, 248, 240, 0.13);
+  border-color: rgba(236, 204, 168, 0.52);
   transform: translateY(-1px);
 }
 
@@ -1551,9 +1800,20 @@ h2 em,
   }
   .an-nav-concierge-btn {
     height: 34px;
-    padding: 0 11px;
-    gap: 6px;
-    font-size: 0.72rem;
+    padding: 0 9px 0 8px;
+    gap: 5px;
+    font-size: 0.7rem;
+  }
+  .an-sticky-tz,
+  .an-sticky-c-sep,
+  .an-sticky-c-chev {
+    display: none;
+  }
+  .an-flap-tiles--sm .an-flap-tile {
+    min-width: 13px;
+    height: 20px;
+    padding: 0 2px;
+    font-size: 0.64rem;
   }
   .ky-nav-actions {
     gap: 6px;
@@ -1574,18 +1834,26 @@ h2 em,
   }
 }
 
-@media (max-width: 440px) {
+@media (max-width: 520px) {
   .ky-header.is-scrolled .ky-logo {
-    left: 46%;
+    left: 47%;
   }
   .ky-header.is-scrolled .ky-logo img {
     height: 20px;
   }
   .an-nav-concierge-btn {
     height: 32px;
-    padding: 0 9px;
+    padding: 0 8px 0 7px;
     gap: 5px;
-    font-size: 0.68rem;
+    font-size: 0.66rem;
+  }
+  .an-sticky-c-lbl {
+    display: none;
+  }
+  .an-flap-tiles--sm .an-flap-tile {
+    min-width: 13px;
+    height: 19px;
+    font-size: 0.63rem;
   }
   .ky-nav-actions {
     gap: 5px;

@@ -28,7 +28,7 @@
   (function initLiveClock() {
     var statusNodes = document.querySelectorAll("[data-live-status]");
     var dotNodes = document.querySelectorAll("[data-live-dot]");
-    if (!statusNodes.length) return;
+    if (!statusNodes.length && !dotNodes.length) return;
     function updateClock() {
       try {
         var now = new Date();
@@ -542,7 +542,7 @@
 
     var messages = [
       "Size nasıl yardımcı olabiliriz?",
-      "Bostancı & Ataşehir ön görüşme hattı aktif.",
+      "Bostancı & Ataşehir seans randevu hattı aktif.",
       "Uzman eşleştirmesi için hemen yazın.",
       "Yüz yüze veya TR / EN online randevu."
     ];
@@ -555,9 +555,19 @@
     } catch (_e) {}
 
     if (bubble && !dismissed) {
+      var hasHero = !!document.querySelector(".an-hero");
+      var ready = false;
+      function syncBubbleVis() {
+        if (dismissed || !ready) return;
+        var hideOnMobHero = hasHero && window.innerWidth <= 768 && (window.scrollY || 0) < 220;
+        bubble.classList.toggle("is-visible", !hideOnMobHero);
+      }
       window.setTimeout(function () {
-        if (!dismissed) bubble.classList.add("is-visible");
+        ready = true;
+        syncBubbleVis();
       }, 900);
+      window.addEventListener("scroll", syncBubbleVis, { passive: true });
+      window.addEventListener("resize", syncBubbleVis, { passive: true });
 
       if (bubbleText && !prefersReduced) {
         msgTimer = window.setInterval(function () {

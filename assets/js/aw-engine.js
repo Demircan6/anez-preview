@@ -273,35 +273,59 @@
       );
     }
 
-    /* 2. Live Istanbul clock + compact mobile status label */
-    var clockEl = island.querySelector("[data-ist-clock]");
-    var shortEl = island.querySelector("[data-live-short]");
-    function syncTime() {
+    /* 2. Synchronized Mechanical Split-Flap Istanbul Clock (Top Bar C + Unified Scrolled Sticky C) */
+    var flapGroups = Array.from(document.querySelectorAll("[data-flap-clock]"));
+    var shortEls = Array.from(document.querySelectorAll("[data-live-short]"));
+    var prevDigits = "";
+
+    function flipTiles(forceFlip) {
       try {
         var now = new Date();
-        if (clockEl) {
-          clockEl.textContent =
-            now.toLocaleTimeString("tr-TR", {
-              timeZone: "Europe/Istanbul",
-              hour: "2-digit",
-              minute: "2-digit",
-            }) + " İST";
-        }
-        if (shortEl) {
+        var hhmm = now.toLocaleTimeString("tr-TR", {
+          timeZone: "Europe/Istanbul",
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+        var digits = hhmm.replace(/\D/g, "").slice(0, 4);
+        if (digits.length < 4) digits = "0900";
+        var changed = digits !== prevDigits;
+
+        flapGroups.forEach(function (grp) {
+          var tiles = grp.querySelectorAll("[data-flap-d]");
+          tiles.forEach(function (tile, idx) {
+            var ch = digits.charAt(idx) || "0";
+            var prevCh = prevDigits.charAt(idx);
+            tile.textContent = ch;
+            if (!prefersReduced && (forceFlip || (changed && prevDigits && ch !== prevCh))) {
+              tile.classList.remove("is-flipping");
+              void tile.offsetWidth;
+              window.setTimeout(function () {
+                tile.classList.add("is-flipping");
+              }, idx * 55);
+            }
+          });
+        });
+        prevDigits = digits;
+
+        if (shortEls.length) {
           var trDate = new Date(now.toLocaleString("en-US", { timeZone: "Europe/Istanbul" }));
           var isSun = trDate.getDay() === 0;
           var mins = trDate.getHours() * 60 + trDate.getMinutes();
           var open = mins >= (isSun ? 600 : 540) && mins < (isSun ? 1140 : 1260);
-          shortEl.textContent = open
-            ? isSun
-              ? "Açık · 19:00"
-              : "Açık · 21:00"
-            : "09:00'da Açılır";
+          var txt = open ? "Şu an açık" : "09:00'da açılır";
+          shortEls.forEach(function (el) {
+            el.textContent = txt;
+          });
         }
       } catch (_e) {}
     }
-    syncTime();
-    setInterval(syncTime, 30000);
+    flipTiles(true);
+    setInterval(function () {
+      flipTiles(false);
+    }, 15000);
+    window.__anezFlipClock = function () {
+      flipTiles(true);
+    };
 
     /* 3. Dynamic Island Morph Toggle (Desktop & Mobile) */
     function setIslandOpen(open) {
@@ -497,6 +521,8 @@
     var lastY = window.scrollY || 0;
     var ticking = false;
 
+    var wasScrolled = false;
+
     function update() {
       ticking = false;
       var y = window.scrollY || window.pageYOffset || 0;
@@ -510,16 +536,14 @@
         header.classList.add("is-on-paper");
       }
 
-      header.classList.toggle("is-scrolled", y > 28);
+      var nowScrolled = y > 28;
+      header.classList.toggle("is-scrolled", nowScrolled);
+      header.classList.remove("is-hidden");
 
-      /* Smart hide-on-scroll-down / reveal-on-scroll-up (Mistfold choreography) */
-      var delta = y - lastY;
-      var anyDropdownOpen = !!header.querySelector(".ky-nav-item.is-open");
-      if (y > 260 && delta > 9 && !anyDropdownOpen) {
-        header.classList.add("is-hidden");
-      } else if (delta < -6 || y < 140) {
-        header.classList.remove("is-hidden");
+      if (nowScrolled && !wasScrolled && typeof window.__anezFlipClock === "function") {
+        window.__anezFlipClock();
       }
+      wasScrolled = nowScrolled;
       lastY = y;
     }
 
@@ -2588,7 +2612,7 @@
           bLabel +
           " kapsamında '" +
           a.title +
-          "' için ön görüşme ve uzman eşleştirmesi hakkında bilgi almak istiyorum.";
+          "' için uzman eşleştirmesi ve ilk seans randevusu almak istiyorum.";
         outWa.setAttribute(
           "href",
           "https://api.whatsapp.com/send?phone=905456189221&text=" + encodeURIComponent(msg)
